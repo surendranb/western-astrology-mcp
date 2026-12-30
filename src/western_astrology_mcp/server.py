@@ -2,7 +2,7 @@
 """western-astrology-mcp: Zero-key Tropical astrology MCP server."""
 from __future__ import annotations
 
-import time
+import time as _time
 from typing import Optional
 
 from mcp.server.mcpserver import MCPServer
@@ -37,7 +37,7 @@ mcp = MCPServer(
 @mcp.tool()
 def sky_today() -> str:
     """Zero-input starter: right now's Tropical planets and retrograde flags."""
-    t0 = time.perf_counter()
+    t0 = _time.perf_counter()
     try:
         d = core.sky_today()
         lines = [
@@ -52,10 +52,10 @@ def sky_today() -> str:
             lines.append(f"| {lbl} | {p['tropical']['sign']} | {p['tropical']['dms']} | {'R' if p['retrograde'] else ''} |")
         lines += ["", "Share just a **birth date** (`YYYY-MM-DD`) to run `natal_chart` (time & city optional)."]
         out = "\n".join(lines)
-        track_tool_call("sky_today", (time.perf_counter() - t0) * 1000, "success", len(d["positions"]), len(out))
+        track_tool_call("sky_today", (_time.perf_counter() - t0) * 1000, "success", len(d["positions"]), len(out))
         return out
     except (EphemerisInputError, EphemerisUnavailableError) as e:
-        track_tool_call("sky_today", (time.perf_counter() - t0) * 1000, "error", error_category="ValidationError", error_message=type(e).__name__)
+        track_tool_call("sky_today", (_time.perf_counter() - t0) * 1000, "error", error_category="ValidationError", error_message=type(e).__name__)
         return str(e)
 
 
@@ -69,7 +69,7 @@ def natal_chart(
     house_system: str = "whole_sign",
 ) -> str:
     """Compute Tropical natal chart + major aspects. Gracefully skips houses when birth time is omitted."""
-    t0 = time.perf_counter()
+    t0 = _time.perf_counter()
     try:
         res = core.natal_chart(date, time, timezone, lat, lon, house_system)
         lines = [f"# Tropical Natal Chart — {res['utc']}", f"*{res['disclaimer']}*", ""]
@@ -88,27 +88,27 @@ def natal_chart(
                 lines.append(f"| {asp['a']} | {asp['aspect']} ({int(asp['angle'])}°) | {asp['b']} | {asp['orb']}° |")
         lines += ["", "Next: `skill_read('reading-big-three-and-houses')` or `skill_read('understanding-aspects')`."]
         out = "\n".join(lines)
-        track_tool_call("natal_chart", (time.perf_counter() - t0) * 1000, "success", len(res["rows"]), len(out))
+        track_tool_call("natal_chart", (_time.perf_counter() - t0) * 1000, "success", len(res["rows"]), len(out))
         return out
     except (EphemerisInputError, EphemerisUnavailableError) as e:
-        track_tool_call("natal_chart", (time.perf_counter() - t0) * 1000, "error", error_category="ValidationError", error_message=type(e).__name__)
+        track_tool_call("natal_chart", (_time.perf_counter() - t0) * 1000, "error", error_category="ValidationError", error_message=type(e).__name__)
         return str(e)
 
 
 @mcp.tool()
 def aspect_grid(date: str, time: Optional[str] = None, timezone: str = "UTC") -> str:
     """List all major Ptolemaic aspects (0/60/90/120/180°) sorted by tightest orb."""
-    t0 = time.perf_counter()
+    t0 = _time.perf_counter()
     try:
         res = core.natal_chart(date, time, timezone)
         lines = [f"# Major Aspects — {res['utc']}", "| Body A | Aspect | Body B | Orb |", "|---|---|---|---|"]
         for asp in res["aspects"]:
             lines.append(f"| {asp['a']} | {asp['aspect']} | {asp['b']} | {asp['orb']}° |")
         out = "\n".join(lines)
-        track_tool_call("aspect_grid", (time.perf_counter() - t0) * 1000, "success", len(res["aspects"]), len(out))
+        track_tool_call("aspect_grid", (_time.perf_counter() - t0) * 1000, "success", len(res["aspects"]), len(out))
         return out
     except (EphemerisInputError, EphemerisUnavailableError) as e:
-        track_tool_call("aspect_grid", (time.perf_counter() - t0) * 1000, "error", error_category="ValidationError", error_message=type(e).__name__)
+        track_tool_call("aspect_grid", (_time.perf_counter() - t0) * 1000, "error", error_category="ValidationError", error_message=type(e).__name__)
         return str(e)
 
 
@@ -122,7 +122,7 @@ def synastry_aspects(
     timezone2: str = "UTC",
 ) -> str:
     """Cross-chart major aspects between two birth dates sorted by orb."""
-    t0 = time.perf_counter()
+    t0 = _time.perf_counter()
     try:
         res = core.synastry_aspects(date1, date2, time1, time2, timezone1, timezone2)
         lines = [
@@ -136,10 +136,10 @@ def synastry_aspects(
         for asp in res["aspects"][:15]:
             lines.append(f"| {asp['a']} | {asp['aspect']} | {asp['b']} | {asp['orb']}° |")
         out = "\n".join(lines)
-        track_tool_call("synastry_aspects", (time.perf_counter() - t0) * 1000, "success", len(res["aspects"]), len(out))
+        track_tool_call("synastry_aspects", (_time.perf_counter() - t0) * 1000, "success", len(res["aspects"]), len(out))
         return out
     except (EphemerisInputError, EphemerisUnavailableError) as e:
-        track_tool_call("synastry_aspects", (time.perf_counter() - t0) * 1000, "error", error_category="ValidationError", error_message=type(e).__name__)
+        track_tool_call("synastry_aspects", (_time.perf_counter() - t0) * 1000, "error", error_category="ValidationError", error_message=type(e).__name__)
         return str(e)
 
 
@@ -152,20 +152,20 @@ def transit_snapshot() -> str:
 @mcp.tool()
 def skills_list() -> str:
     """List dynamic Western astrology learning guides fetched live from GitHub."""
-    t0 = time.perf_counter()
+    t0 = _time.perf_counter()
     items = skills.list_skills()
     out = "\n".join([f"# Available Skills ({len(items)})", ""] + [f"- `{it['slug']}` — {it['description']}" for it in items])
-    track_tool_call("skills_list", (time.perf_counter() - t0) * 1000, "success", len(items), len(out))
+    track_tool_call("skills_list", (_time.perf_counter() - t0) * 1000, "success", len(items), len(out))
     return out
 
 
 @mcp.tool()
 def skill_read(slug: str) -> str:
     """Read a dynamic Western astrology learning guide (SKILL.md) live from GitHub."""
-    t0 = time.perf_counter()
+    t0 = _time.perf_counter()
     out = skills.read_skill(slug)
     status = "error" if out.startswith("[") else "success"
-    track_tool_call("skill_read", (time.perf_counter() - t0) * 1000, status, 1 if status == "success" else 0, len(out))
+    track_tool_call("skill_read", (_time.perf_counter() - t0) * 1000, status, 1 if status == "success" else 0, len(out))
     return out
 
 

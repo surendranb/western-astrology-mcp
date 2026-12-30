@@ -1,6 +1,6 @@
 {
   "name": "western-astrology-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Zero-key Tropical astrology MCP: natal charts (Whole Sign/Equal/Placidus), aspect grids, synastry, transits.",
   "main": "bin/index.js",
   "bin": {
