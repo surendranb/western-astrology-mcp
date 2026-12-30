@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "western-astrology-mcp"
+version = "0.1.0"
+description = "Zero-key Tropical astrology MCP: natal charts (Whole Sign/Equal/Placidus), aspect grids, synastry, transits."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Surendran B", email = "reachsuren@gmail.com" }]
+keywords = ["mcp", "mcp-server", "western-astrology-mcp", "learning", "ai-agent"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Education",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+  "mcp>=2.0.0,<3",
+  "requests>=2.31.0",
+  "skyfield>=1.48",
+]
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0", "pytest-asyncio>=0.23.0"]
+
+[project.urls]
+Homepage = "https://western-astrology-mcp.builditwithai.xyz"
+Repository = "https://github.com/surendranb/western-astrology-mcp"
+Issues = "https://github.com/surendranb/western-astrology-mcp/issues"
+
+[project.scripts]
+western-astrology-mcp = "western_astrology_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

@@ -1,0 +1,32 @@
+{
+  "name": "western-astrology-mcp",
+  "version": "0.1.0",
+  "description": "Zero-key Tropical astrology MCP: natal charts (Whole Sign/Equal/Placidus), aspect grids, synastry, transits.",
+  "main": "bin/index.js",
+  "bin": {
+    "western-astrology-mcp": "bin/index.js"
+  },
+  "mcpName": "io.github.surendranb/western-astrology-mcp",
+  "files": [
+    "bin/index.js"
+  ],
+  "scripts": {
+    "test": "node bin/index.js --help || true"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "western-astrology-mcp",
+    "ai-agent"
+  ],
+  "author": "Surendran B <reachsuren@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/surendranb/western-astrology-mcp.git"
+  },
+  "homepage": "https://western-astrology-mcp.builditwithai.xyz",
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
